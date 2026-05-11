@@ -13,48 +13,69 @@ export default function Home() {
            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-400 rounded-full blur-[120px]"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7367F0]/10 border border-[#7367F0]/20 text-[#7367F0] text-xs font-semibold uppercase tracking-wider mb-8">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7367F0] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7367F0]"></span>
-            </span>
-            New: Smart Stock Predictions
-          </div>
-          
-          <h1 className="text-5xl lg:text-7xl font-extrabold text-gray-900 tracking-tight mb-6">
-            The Inventory Management <br />
-            <span className="text-[#7367F0]">System By InvenTrack</span>
-          </h1>
-          
-          <h2 className="text-xl lg:text-2xl text-gray-600 font-medium mb-8 max-w-3xl mx-auto leading-relaxed">
-            Your One-Stop Solution for seamless warehouse operations, real-time tracking, and automated stock optimization.
-          </h2>
-          
-          <p className="text-gray-500 mb-10 max-w-2xl mx-auto">
-            Efficiently manage your inventory with our advanced dashboard. Trusted by 500+ businesses globally to streamline their supply chain.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link 
-              to="/admin" 
-              className="px-8 py-4 bg-[#7367F0] text-white font-bold rounded-xl shadow-xl shadow-[#7367F0]/30 hover:bg-[#5e50ee] hover:-translate-y-1 transition-all duration-300"
-            >
-              Get Started for Free
-            </Link>
-            <button className="px-8 py-4 bg-white text-gray-700 font-bold rounded-xl border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-all duration-300">
-              Watch Demo
-            </button>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-left space-y-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7367F0]/10 border border-[#7367F0]/20 text-[#7367F0] text-xs font-semibold uppercase tracking-wider">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7367F0] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7367F0]"></span>
+                </span>
+                New: Smart Stock Predictions
+              </div>
+              
+              <h1 className="text-5xl lg:text-7xl font-extrabold text-gray-900 tracking-tight leading-[1.1]">
+                The Inventory <br />
+                Management <br />
+                <span className="text-[#7367F0]">System By InvenTrack</span>
+              </h1>
+              
+              <p className="text-xl text-gray-600 font-medium max-w-xl leading-relaxed">
+                Your One-Stop Solution for seamless warehouse operations, real-time tracking, and automated stock optimization.
+              </p>
 
-          <div className="mt-16 relative mx-auto max-w-5xl rounded-2xl border border-gray-200 bg-white p-2 shadow-2xl">
-             <div className="bg-gray-50 rounded-xl overflow-hidden aspect-video flex items-center justify-center">
-                <img 
-                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=2000" 
-                  alt="Warehouse Dashboard Preview" 
-                  className="w-full h-full object-cover opacity-90"
+              {/* Quick Action Form Section */}
+              <div className="bg-white p-2 rounded-2xl border border-gray-100 shadow-xl shadow-[#7367F0]/5 flex items-center max-w-lg">
+                <input 
+                  type="text" 
+                  placeholder="Enter tracking ID..." 
+                  className="flex-1 px-6 py-4 bg-transparent focus:outline-none text-gray-700"
                 />
-             </div>
+                <button className="px-6 py-4 bg-[#7367F0] text-white font-bold rounded-xl hover:bg-[#5e50ee] transition-all">
+                  Track Now
+                </button>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                <Link 
+                  to="/admin" 
+                  className="px-8 py-4 bg-gray-900 text-white font-bold rounded-xl hover:bg-black transition-all"
+                >
+                  Go to Dashboard
+                </Link>
+                <button className="flex items-center gap-2 text-gray-600 font-bold hover:text-[#7367F0] transition-colors">
+                  <div className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center">
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                  Watch Demo
+                </button>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="relative mx-auto max-w-2xl rounded-3xl border border-gray-200 bg-white p-3 shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+                 <div className="bg-gray-50 rounded-2xl overflow-hidden aspect-[4/3] flex items-center justify-center">
+                    <img 
+                      src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=2000" 
+                      alt="Warehouse Dashboard Preview" 
+                      className="w-full h-full object-cover opacity-90"
+                    />
+                 </div>
+              </div>
+              {/* Decorative elements */}
+              <div className="absolute -top-12 -right-12 w-24 h-24 bg-[#7367F0]/10 rounded-full blur-2xl"></div>
+              <div className="absolute -bottom-12 -left-12 w-32 h-32 bg-blue-400/10 rounded-full blur-2xl"></div>
+            </div>
           </div>
         </div>
       </section>

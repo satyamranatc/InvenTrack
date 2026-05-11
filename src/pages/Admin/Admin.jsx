@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useState} from 'react'
 import SideBar from '../../components/SideBar'
 
 import { Routes, Route } from 'react-router-dom';
@@ -10,6 +10,12 @@ import Category from './Category.jsx';
 import Orders from './Orders.jsx';
 
 export default function Admin() {
+
+  let [products, setProducts] = useState([]);
+  let [categories, setCategories] = useState([]);
+  let [orders, setOrders] = useState([]);
+
+
   return (
     <div className="flex h-screen bg-[#F8F7FA] overflow-hidden">
       {/* Sidebar is handled here inside the flex container */}
@@ -45,10 +51,10 @@ export default function Admin() {
           <div className="max-w-7xl mx-auto">
             <div className="displayPannel bg-white rounded-2xl shadow-sm border border-gray-100 min-h-[calc(100vh-10rem)] p-6 lg:p-10">
               <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="Product" element={<Product />} />
-                <Route path="Category" element={<Category />} />
-                <Route path="Orders" element={<Orders />} />
+                <Route path="/" element={<Dashboard orders={orders} products={products}  />} />
+                <Route path="Product" element={<Product products={products} setProducts={setProducts} categories={categories} />} />
+                <Route path="Category" element={<Category categories={categories} setCategories={setCategories} />} />
+                <Route path="Orders" element={<Orders orders={orders} setOrders={setOrders} />} />
               </Routes>
             </div>
           </div>
