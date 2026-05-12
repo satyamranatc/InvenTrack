@@ -1,4 +1,7 @@
-import React, {useState} from 'react'
+import React, {useState,useEffect} from 'react'
+import { db } from "../../firebase.js";
+import { collection, addDoc } from "firebase/firestore";
+
 import SideBar from '../../components/SideBar'
 
 import { Routes, Route } from 'react-router-dom';
@@ -11,9 +14,70 @@ import Orders from './Orders.jsx';
 
 export default function Admin() {
 
-  let [products, setProducts] = useState([]);
-  let [categories, setCategories] = useState([]);
-  let [orders, setOrders] = useState([]);
+  let [products, setProducts] = useState([
+    { id: 1, name: "Smart Watch", stock: 50, unit: "Pieces" },
+    { id: 2, name: "Bluetooth Headphone", stock: 75, unit: "Pieces" },
+    { id: 3, name: "Wireless Charger", stock: 120, unit: "Pieces" },
+    { id: 4, name: "Gaming Mouse", stock: 25, unit: "Pieces" }
+  ]);
+  let [categories, setCategories] = useState([
+    { id: 1, name: "Electronics", count: 4 },
+    { id: 2, name: "Accessories", count: 8 },
+    { id: 3, name: "Audio", count: 3 },
+    { id: 4, name: "Peripherals", count: 6 }
+  ]);
+  let [orders, setOrders] = useState([
+    {
+      id: 101,
+      customerName: "Emily Carter",
+      productName: "Smart Watch",
+      quantity: 1,
+      orderDate: "2023-10-26",
+      status: "Pending"
+    },
+    {
+      id: 102,
+      customerName: "Michael Johnson",
+      productName: "Bluetooth Headphone",
+      quantity: 2,
+      orderDate: "2023-10-25",
+      status: "Shipped"
+    },
+    {
+      id: 103,
+      customerName: "Sarah Brown",
+      productName: "Wireless Charger",
+      quantity: 5,
+      orderDate: "2023-10-25",
+      status: "Delivered"
+    },
+    {
+      id: 104,
+      customerName: "David Wilson",
+      productName: "Gaming Mouse",
+      quantity: 3,
+      orderDate: "2023-10-24",
+      status: "Pending"
+    },
+    {
+      id: 105,
+      customerName: "Lisa Anderson",
+      productName: "Smart Watch",
+      quantity: 1,
+      orderDate: "2023-10-23",
+      status: "Delivered"
+    }
+  ]);
+
+  useEffect(() => {
+    async function add_to_firestore()
+    {
+      await addDoc(collection(db, "products"), {
+        ...products
+      });
+    }
+    add_to_firestore();
+  },[]);
 
 
   return (

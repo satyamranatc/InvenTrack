@@ -1,4 +1,6 @@
 import React from "react";
+import Popup from 'reactjs-popup';
+import 'reactjs-popup/dist/index.css'; 
 
 export default function Order({ orders, setOrders }) {
   function handleSubmit(e) {
@@ -12,6 +14,30 @@ export default function Order({ orders, setOrders }) {
     setOrders([...orders, data]);
     e.target.reset(); // Clear the form after submission
   }
+
+
+  function handleUpdate(id,e){
+    e.preventDefault();
+    let new_data={
+      customerName:e.target[0].value,
+      productName:e.target[1].value,
+      quantity:e.target[2].value,
+      orderDate:e.target[3].value,
+    }
+
+   
+
+
+    setOrders(orders.map((order) => order.id === id ? new_data : order));
+
+    e.target.reset(); 
+    
+  }
+
+   function handleDelete(id)
+    {
+      setOrders(orders.filter((order) => order.id !== id));
+    }
 
   return (
     <div className="space-y-10 animate-in fade-in duration-700">
@@ -201,16 +227,47 @@ export default function Order({ orders, setOrders }) {
                       </td>
                       <td className="px-8 py-6 text-right">
                         <div className="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <button className="p-2.5 text-gray-400 hover:text-[#7367F0] hover:bg-white hover:shadow-lg rounded-xl transition-all active:scale-95">
+                          <Popup position={"left center"} trigger={<button className="p-2.5 text-gray-400 hover:text-[#7367F0] hover:bg-white hover:shadow-lg rounded-xl transition-all active:scale-95">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                             </svg>
-                          </button>
-                          <button className="p-2.5 text-gray-400 hover:text-red-500 hover:bg-white hover:shadow-lg rounded-xl transition-all active:scale-95">
+                          </button>}>
+                            <div id="updateform">
+                              <form onSubmit={(e)=>handleUpdate(order.id,e)} >
+                                <div>
+                                  <label htmlFor="customerName">Customer Name</label>
+                                  <input type="text" id="customerName" name="customerName" />
+                                </div>
+                                <div>
+                                  <label htmlFor="productName">Product Name</label>
+                                  <input type="text" id="productName" name="productName" />
+                                </div>
+                                <div>
+                                  <label htmlFor="quantity">Quantity</label>
+                                  <input type="text" id="quantity" name="quantity" />
+                                </div>
+                                <div>
+                                  <label htmlFor="orderDate">Order Date</label>
+                                  <input type="text" id="orderDate" name="orderDate" />
+                                </div>
+                                <button type="submit">Update</button>
+                              </form>
+                            </div>
+                          </Popup>
+                          <Popup trigger={ <button className="p-2.5 text-gray-400 hover:text-red-500 hover:bg-white hover:shadow-lg rounded-xl transition-all active:scale-95">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                             </svg>
-                          </button>
+                          </button>} position={"bottom center"} >
+                            <div id="deleteform">
+                              <h3>Are you sure you want to delete this order?</h3>
+                              <button onClick={() => handleDelete(order.id)}>Delete</button>
+                            </div>
+
+
+                          </Popup>
+
+
                         </div>
                       </td>
                     </tr>
